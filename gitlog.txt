@@ -1,0 +1,29 @@
+commit 45a2080a8cc4d77650676e10811a246ccbd7fdea
+Author: Hosein <hoseinfathi047@gmail.com>
+Date:   Sun Aug 16 11:43:14 2026 +0330
+
+    Add html and template
+
+commit 265511fdd9df7c70a9659f4e146fbb4ffe34d975
+Author: Hosein <hoseinfathi047@gmail.com>
+Date:   Sat Aug 15 17:56:49 2026 +0330
+
+    Setup project with maktabkhone
+
+commit cfae7760ff82f6719f42001bcd7f13e63d8869a9
+Author: Hosein <hoseinfathi047@gmail.com>
+Date:   Sat Aug 15 17:47:29 2026 +0330
+
+    Delete some file, and start with video
+
+commit c53d7d0e20823c9cfd6514688bc14791ee091add
+Author: Hosein <hoseinfathi047@gmail.com>
+Date:   Sat Aug 15 14:23:52 2026 +0330
+
+    Add core app and run initial database migrations
+
+commit a061c7555257d33aaf128f6ff72741de96c314a9
+Author: Hosein <hoseinfathi047@gmail.com>
+Date:   Sat Aug 15 14:19:56 2026 +0330
+
+    setup projrct
