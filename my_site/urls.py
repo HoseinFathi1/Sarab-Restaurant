@@ -16,10 +16,10 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include
-from my_site.view_test import viewtest
+# from testapp.view import viewtest
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('test', viewtest),
 
-    path('', include('pages.urls')),
+    path('admin' , admin.site.urls),
+    path('',include('testapp.urls'))
+
 ]
