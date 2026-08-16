@@ -16,8 +16,10 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include
-
+from my_site.view_test import viewtest
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('pages.urls')),   # تمام آدرس‌های App صفحات را اینجا متصل می‌کنیم
+    path('test', viewtest),
+
+    path('', include('pages.urls')),
 ]
