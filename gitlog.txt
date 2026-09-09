@@ -1,3 +1,21 @@
+commit 67a497ff842e85223c9fb7c78148488f954de15a
+Author: Hosein <hoseinfathi047@gmail.com>
+Date:   Sun Aug 16 15:58:29 2026 +0330
+
+    Change project and add home and about page simple
+
+commit 50536dff6e62d48e84557c0018d6254b0d855e7e
+Author: Hosein <hoseinfathi047@gmail.com>
+Date:   Sun Aug 16 15:50:01 2026 +0330
+
+    Change folder
+
+commit b65fd14dd462c712217bee16842637b92e4027f1
+Author: Hosein <hoseinfathi047@gmail.com>
+Date:   Sun Aug 16 15:01:50 2026 +0330
+
+    Just Update for save file
+
 commit 45a2080a8cc4d77650676e10811a246ccbd7fdea
 Author: Hosein <hoseinfathi047@gmail.com>
 Date:   Sun Aug 16 11:43:14 2026 +0330

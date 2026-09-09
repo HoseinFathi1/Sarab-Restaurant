@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'testapp.apps.TestappConfig',
+    'Test.apps.TestConfig',
+    'restaurant',
 ]
 
 MIDDLEWARE = [
