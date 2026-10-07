@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'testapp.apps.TestappConfig',
     'Test.apps.TestConfig',
     'restaurant',
+    "rest_framework",
+    'api'
 ]
 
 MIDDLEWARE = [
