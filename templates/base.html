@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block meta_description %}Sarab - fast food and restaurant.{% endblock %}">
+  <title>{% block title %}Sarab{% endblock %} | Sarab Restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="{% static 'restaurant/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'restaurant/css/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'restaurant/css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'restaurant/css/style.css' %}" rel="stylesheet">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  {% include "partials/navbar.html" %}
+  <main>
+    {% include "partials/messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/footer.html" %}
+  <button id="btt" type="button" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+  <script src="{% static 'restaurant/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'restaurant/js/aos.js' %}"></script>
+  <script src="{% static 'restaurant/js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
