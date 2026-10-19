@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand-lg" id="nav">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'restaurant:home' %}">
+      <div class="blogo">
+        <div class="bico"><i class="fas fa-utensils"></i></div>
+        <div>
+          <div class="bname">Sar<span>ab</span></div>
+          <div class="bsub">Fast Food &amp; Restaurant</div>
+        </div>
+      </div>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-label="Toggle navigation">
+      <i class="fas fa-bars" style="color:var(--primary);font-size:1.35rem;"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navmenu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'restaurant:home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'restaurant:home' %}#about">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
