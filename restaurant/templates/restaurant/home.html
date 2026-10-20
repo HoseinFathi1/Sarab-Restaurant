@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section id="hero">
+  <div class="hs hs1"></div>
+  <div class="hs hs2"></div>
+  <div class="hbgtxt">FOOD</div>
+  <div class="container">
+    <div class="row align-items-center g-5" style="min-height:88vh;">
+      <div class="col-lg-6">
+        <div class="hbadge">
+          <div class="hbi"><i class="fas fa-star"></i></div>
+          <span>Fresh ingredients, every day</span>
+        </div>
+        <h1 class="htitle">Delicious <span class="hl">Fast Food</span><br/>for Every Moment</h1>
+        <p class="hdesc">Bold flavors crafted from premium ingredients. From crispy burgers to gourmet pizzas, every bite is worth savoring.</p>
+      </div>
+      <div class="col-lg-6">
+        <div style="position:relative;text-align:center;">
+          <div class="hcircle">
+            <img src="{% static 'restaurant/img/banner-img.jpg' %}" alt="Burger"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <img src="{% static 'restaurant/img/about1.jpg' %}" alt="Our kitchen" class="w-100 rounded-4"/>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <span class="slbl">Our Story</span>
+        <h2 class="stitle">About <span>Sarab</span></h2>
+        <div class="sline"></div>
+        <p class="sdesc">Sarab started as a small kitchen with one simple goal: serve fast food that tastes like it was cooked with care.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
