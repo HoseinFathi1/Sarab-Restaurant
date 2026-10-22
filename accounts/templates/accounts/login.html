@@ -1,0 +1,15 @@
+{% extends "accounts/auth_layout.html" %}
+
+{% block title %}Log in{% endblock %}
+{% block auth_title %}Log in{% endblock %}
+
+{% block auth_body %}
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  {% include "partials/form_fields.html" with form=form %}
+  <button type="submit" class="btn-red w-100 justify-content-center mb-3">Log in</button>
+</form>
+<p class="small mb-1"><a href="{% url 'accounts:password_reset' %}">Forgot your password?</a></p>
+<p class="small mb-0">New here? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+{% endblock %}
