@@ -1,0 +1,14 @@
+{% load static %}
+<div class="mcard h-100">
+  <a href="{{ item.get_absolute_url }}" class="mimg d-block">
+    <img src="{% if item.image %}{{ item.image.url }}{% else %}{% static 'restaurant/img/banner-img.jpg' %}{% endif %}" alt="{{ item.name }}" loading="lazy">
+  </a>
+  <div class="mbody">
+    <span class="mcat">{{ item.category.name }}</span>
+    <h3 class="mtit h5"><a href="{{ item.get_absolute_url }}">{{ item.name }}</a></h3>
+    <p class="mdesc">{{ item.description|truncatewords:16 }}</p>
+    <div class="mfoot d-flex justify-content-between align-items-center">
+      <span class="mprice">${{ item.price|floatformat:2 }}</span>
+    </div>
+  </div>
+</div>
