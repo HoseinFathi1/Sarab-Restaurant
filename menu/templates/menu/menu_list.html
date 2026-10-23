@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Menu{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="slbl">What's Cooking</span>
+      <h1 class="stitle">Our <span>Menu</span></h1>
+      <div class="sline"></div>
+    </div>
+
+    <form method="get" class="row g-3 align-items-end mb-4" role="search">
+      <div class="col-md-5">
+        <label class="form-label fw-semibold" for="id_q">Search</label>
+        <input type="search" name="q" id="id_q" value="{{ search }}" class="form-control" placeholder="Search dishes">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label fw-semibold" for="id_sort">Sort by</label>
+        <select name="sort" id="id_sort" class="form-select">
+          {% for value, label in sort_choices %}
+          <option value="{{ value }}" {% if value == sort %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+      <div class="col-md-2">
+        <button type="submit" class="btn-red w-100 justify-content-center">Apply</button>
+      </div>
+      <div class="col-md-2">
+        <a class="btn btn-outline-secondary w-100" href="{% url 'menu:list' %}">Reset</a>
+      </div>
+    </form>
+
+    <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
+      <a class="filtbtn{% if not selected_category %} active{% endif %}" href="{% url 'menu:list' %}">All</a>
+      {% for category in categories %}
+      <a class="filtbtn{% if selected_category == category.slug %} active{% endif %}" href="?category={{ category.slug }}">{{ category.name }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="row g-4">
+      {% for item in items %}
+      <div class="col-sm-6 col-lg-4">{% include "partials/menu_card.html" with item=item %}</div>
+      {% empty %}
+      <div class="col-12 text-center text-muted py-5">No dishes match your search.</div>
+      {% endfor %}
+    </div>
+
+    {% include "partials/pagination.html" %}
+  </div>
+</section>
+{% endblock %}
