@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ item.name }}{% endblock %}
+{% block meta_description %}{{ item.description|truncatewords:25 }}{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'menu:list' %}">Menu</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'menu:list' %}?category={{ item.category.slug }}">{{ item.category.name }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ item.name }}</li>
+      </ol>
+    </nav>
+
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <img src="{% if item.image %}{{ item.image.url }}{% else %}{% static 'restaurant/img/banner-img.jpg' %}{% endif %}" alt="{{ item.name }}" class="w-100 rounded-4">
+      </div>
+      <div class="col-lg-6">
+        <span class="slbl">{{ item.category.name }}</span>
+        <h1 class="stitle">{{ item.name }}</h1>
+        <div class="sline"></div>
+        <p class="sdesc">{{ item.description }}</p>
+        <p class="h4 mb-4" style="color:var(--primary);">${{ item.price|floatformat:2 }}</p>
+        <a class="btn btn-outline-secondary" href="{% url 'menu:list' %}">Back to menu</a>
+      </div>
+    </div>
+
+    {% if related_items %}
+    <h2 class="h4 mt-5 mb-4">More from {{ item.category.name }}</h2>
+    <div class="row g-4">
+      {% for related in related_items %}
+      <div class="col-sm-6 col-lg-4">{% include "partials/menu_card.html" with item=related %}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
