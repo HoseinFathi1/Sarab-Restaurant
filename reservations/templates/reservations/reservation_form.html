@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Reserve a table{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container" style="max-width:720px;">
+    <div class="text-center mb-5">
+      <span class="slbl">Book a Table</span>
+      <h1 class="stitle">Make a <span>Reservation</span></h1>
+      <div class="sline"></div>
+      <p class="sdesc mx-auto">Tables are available from 9:00 AM to 10:00 PM. Please book at least two hours in advance.</p>
+    </div>
+    <div class="p-4 p-md-5 rounded-4 shadow-sm bg-white">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "partials/form_fields.html" with form=form %}
+        <button type="submit" class="btn-red w-100 justify-content-center">Confirm reservation</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
