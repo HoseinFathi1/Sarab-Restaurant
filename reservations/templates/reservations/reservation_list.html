@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}My reservations{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h1 class="stitle mb-4">My <span>Reservations</span></h1>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Time</th>
+            <th scope="col">Guests</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for reservation in reservations %}
+          <tr>
+            <td>{{ reservation.date|date:"M j, Y" }}</td>
+            <td>{{ reservation.time|time:"g:i A" }}</td>
+            <td>{{ reservation.party_size }}</td>
+            <td>
+              <span class="badge text-bg-{% if reservation.status == 'confirmed' %}success{% elif reservation.status == 'cancelled' %}secondary{% else %}warning{% endif %}">{{ reservation.get_status_display }}</span>
+            </td>
+            <td class="text-end">
+              {% if reservation.is_cancellable %}
+              <form method="post" action="{% url 'reservations:cancel' reservation.pk %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+              </form>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" class="text-center text-muted py-4">
+              You have no reservations yet. <a href="{% url 'reservations:create' %}">Book a table</a>.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" %}
+  </div>
+</section>
+{% endblock %}
