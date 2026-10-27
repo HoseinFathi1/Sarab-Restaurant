@@ -25,7 +25,10 @@
         <div class="sline"></div>
         <p class="sdesc">{{ item.description }}</p>
         <p class="h4 mb-4" style="color:var(--primary);">${{ item.price|floatformat:2 }}</p>
-        <a class="btn btn-outline-secondary" href="{% url 'menu:list' %}">Back to menu</a>
+        <div class="d-flex gap-2 align-items-center">
+          {% include "partials/add_to_cart.html" with item=item %}
+          <a class="btn btn-outline-secondary" href="{% url 'menu:list' %}">Back to menu</a>
+        </div>
       </div>
     </div>
 
