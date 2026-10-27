@@ -1,0 +1,6 @@
+<form method="post" action="{% url 'orders:cart_add' item.pk %}" class="m-0">
+  {% csrf_token %}
+  <input type="hidden" name="quantity" value="1">
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <button type="submit" class="btn-red btn-sm"><i class="fas fa-shopping-cart"></i> Add</button>
+</form>
