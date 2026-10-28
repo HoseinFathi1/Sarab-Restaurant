@@ -8,5 +8,6 @@ urlpatterns = [
     path("accounts/", include("accounts.urls")),
     path("menu/", include("menu.urls")),
     path("reservations/", include("reservations.urls")),
+    path("orders/", include("orders.urls")),
     path("", include("restaurant.urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
