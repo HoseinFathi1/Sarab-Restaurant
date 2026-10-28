@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="slbl">Get In Touch</span>
+      <h1 class="stitle">Contact <span>Us</span></h1>
+      <div class="sline"></div>
+      <p class="sdesc mx-auto">Have a question, feedback, or want to plan a special event? We would love to hear from you.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="p-4 rounded-4 text-white h-100" style="background:var(--dark);">
+          <h2 class="h4 text-white mb-4">Let's talk</h2>
+          <p class="mb-3"><i class="fas fa-map-marker-alt me-2" style="color:var(--primary);"></i>42 Flavor Street, Manhattan, New York, NY 10001</p>
+          <p class="mb-3"><i class="fas fa-calendar-check me-2" style="color:var(--primary);"></i>Tables can be reserved from 9:00 AM to 10:00 PM.</p>
+          <p class="mb-0"><i class="fas fa-reply me-2" style="color:var(--primary);"></i>We usually reply within two business hours.</p>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="p-4 p-md-5 rounded-4 shadow-sm bg-white">
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {% include "partials/form_fields.html" with form=form %}
+            <button type="submit" class="btn-red">Send message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
