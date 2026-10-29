@@ -1,16 +1,18 @@
 from decimal import Decimal
 
 from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.db import transaction
-from django.db.models import Sum
+from django.db.models import Avg, Count, DecimalField, F, Q, Sum
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views import View
 from django.views.generic import DetailView, FormView, ListView, TemplateView
 
 from menu.models import MenuItem
+from reservations.models import Reservation
 
 from .cart import MAX_QUANTITY_PER_ITEM, Cart
 from .forms import CartAddForm, CartQuantityForm, CheckoutForm
@@ -152,3 +154,49 @@ class OrderDetailView(LoginRequiredMixin, DetailView):
 
     def get_queryset(self):
         return Order.objects.filter(user=self.request.user).prefetch_related("items")
+
+
+class DashboardView(PermissionRequiredMixin, TemplateView):
+    permission_required = "orders.view_order"
+    template_name = "orders/dashboard.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        today = timezone.localdate()
+        active_orders = Order.objects.exclude(status=Order.Status.CANCELLED)
+        money_field = DecimalField(max_digits=12, decimal_places=2)
+
+        context["order_summary"] = active_orders.aggregate(
+            revenue=Sum("total"),
+            average_ticket=Avg("total"),
+            order_count=Count("id"),
+        )
+        context["status_breakdown"] = (
+            Order.objects.values("status")
+            .annotate(count=Count("id"))
+            .order_by("status")
+        )
+        context["top_items"] = (
+            OrderItem.objects.exclude(order__status=Order.Status.CANCELLED)
+            .values("name")
+            .annotate(
+                sold=Sum("quantity"),
+                revenue=Sum(F("unit_price") * F("quantity"), output_field=money_field),
+            )
+            .order_by("-sold", "name")[:5]
+        )
+        context["todays_reservations"] = (
+            Reservation.objects.filter(date=today)
+            .exclude(status=Reservation.Status.CANCELLED)
+            .order_by("time")
+        )
+        context["upcoming_open_reservations"] = Reservation.objects.filter(
+            Q(status=Reservation.Status.PENDING) | Q(status=Reservation.Status.CONFIRMED),
+            date__gte=today,
+        ).count()
+        context["recent_orders"] = (
+            Order.objects.select_related("user")
+            .annotate(item_count=Sum("items__quantity"))
+            .order_by("-created_at")[:5]
+        )
+        return context
