@@ -12,4 +12,5 @@ urlpatterns = [
     path("cart/update/<int:pk>/", views.CartUpdateView.as_view(), name="cart_update"),
     path("cart/remove/<int:pk>/", views.CartRemoveView.as_view(), name="cart_remove"),
     path("checkout/", views.CheckoutView.as_view(), name="checkout"),
+    path("dashboard/", views.DashboardView.as_view(), name="dashboard"),
 ]
