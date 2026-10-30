@@ -8,6 +8,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    env:
+      DJANGO_DEBUG: "True"
+      DJANGO_SECRET_KEY: ci-only-secret-key
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -16,11 +20,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt
+
+      - name: System check
+        run: python manage.py check
+
+      - name: Check migrations are in sync
+        run: python manage.py makemigrations --check --dry-run
 
       - name: Run tests
-        run: |
-          python manage.py test
+        run: python manage.py test
