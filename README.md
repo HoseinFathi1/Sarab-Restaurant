@@ -29,3 +29,37 @@ restaurant/     home page, contact form, robots.txt, sitemap
 core/           shared helpers (form styling, unique slugs)
 templates/      base layout and reusable partials
 ```
+
+## Setup
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env               # then adjust the values
+python manage.py migrate
+python manage.py seed_menu         # optional demo menu
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+The site is available at http://127.0.0.1:8000/ and the admin at http://127.0.0.1:8000/admin/.
+
+## Configuration
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `DJANGO_DEBUG` | Enables debug mode | `False` |
+| `DJANGO_SECRET_KEY` | Required when debug is off | development key when debug is on |
+| `DJANGO_ALLOWED_HOSTS` | Comma-separated host names | empty |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | Comma-separated origins for HTTPS deployments | empty |
+| `DJANGO_SECURE_SSL_REDIRECT` | Redirect HTTP to HTTPS | `False` |
+| `DATABASE_URL` | Database connection string | `sqlite:///db.sqlite3` |
+| `DJANGO_EMAIL_BACKEND` | Email backend for password reset | console backend |
+| `DJANGO_DEFAULT_FROM_EMAIL` | Sender address | `Sarab <noreply@sarab.local>` |
+
+When debug is off, session and CSRF cookies are marked secure.
+
+## Staff access
+
+Create a group, grant it `orders.view_order` and the admin permissions it needs, then add staff users to it. Anyone with the permission sees the dashboard link in the navigation.
