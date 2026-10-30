@@ -72,3 +72,31 @@ python manage.py makemigrations --check --dry-run
 ```
 
 The GitHub Actions workflow runs the system check, verifies that migrations match the models, and runs the test suite on every push and pull request.
+
+## Design decisions
+
+- **Custom user model from the first migration.** Changing `AUTH_USER_MODEL` after the first migration is painful, so accounts were introduced before any other app depended on the user table.
+- **Settings from the environment.** Secrets, hosts and the database URL come from environment variables through django-environ. Production refuses to start without a secret key.
+- **Session cart instead of browser storage.** The server validates every dish and quantity, so prices and availability are never trusted from the client.
+- **Price snapshots on order items.** Each order item stores the unit price and name at purchase time, so later menu edits do not change past orders.
+- **Transactional checkout.** The order and its items are created inside `transaction.atomic`, so a failure leaves no partial order behind.
+- **Query optimisation.** Menu queries use `select_related` for categories, the order detail page uses `prefetch_related` for items, and the order list annotates item counts with `Sum`.
+- **Aggregations for reporting.** The dashboard uses `aggregate`, `values().annotate()` and `F` expressions. Cancelled orders are excluded in one place.
+- **Validation in the form layer.** Reservation rules live in `ReservationForm.clean`, so they are tested without the database and reused by any view that uses the form.
+- **Built-in functionality first.** Django's auth views, sitemaps, Sites framework and humanize filters cover these needs, so no extra packages were added for them.
+
+## Packages intentionally not used
+
+- **Django REST framework:** the project has no API yet, so it was removed.
+- **django-filter and django-crispy-forms:** search and form rendering are small enough to handle with plain Django and a shared partial.
+- **django-taggit:** dish tags are not required for the current scope.
+- **CAPTCHA and Disqus:** they add third-party dependencies and external services without a clear need for a restaurant site at this stage.
+- **Debug Toolbar and django-extensions:** development tools that do not belong in the runtime requirements.
+- **django-robots:** `robots.txt` is a single view.
+
+## Known limitations
+
+- Payments are not implemented. Orders are placed for pickup and paid in person.
+- Opening hours for reservations are constants in `reservations/forms.py`.
+- There is no stock tracking.
+- Email is printed to the console unless an SMTP backend is configured.
