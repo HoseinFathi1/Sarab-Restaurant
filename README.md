@@ -63,3 +63,12 @@ When debug is off, session and CSRF cookies are marked secure.
 ## Staff access
 
 Create a group, grant it `orders.view_order` and the admin permissions it needs, then add staff users to it. Anyone with the permission sees the dashboard link in the navigation.
+
+## Tests and CI
+
+```bash
+python manage.py test
+python manage.py makemigrations --check --dry-run
+```
+
+The GitHub Actions workflow runs the system check, verifies that migrations match the models, and runs the test suite on every push and pull request.
