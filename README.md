@@ -1,102 +1,133 @@
-# Sarab Restaurant
+# Sarab
 
-A Django 5.2 web application for a fast-food restaurant. Visitors browse the menu, build a cart, place pickup orders, and book tables. Registered customers manage their profile, orders and reservations. Staff manage the catalogue, bookings and orders through the admin site and a permission-protected dashboard.
+A restaurant website built with Django 5.2. Customers can browse the menu, book a table, place pickup orders and manage their account. Staff get an admin panel and a small dashboard for daily numbers.
 
-## Features
+[![CI](https://github.com/<USERNAME>/<REPO>/actions/workflows/ci.yml/badge.svg)](https://github.com/<USERNAME>/<REPO>/actions/workflows/ci.yml)
 
-- **Accounts:** custom user model with unique email and phone number, registration, login, logout, profile editing and password reset by email.
-- **Menu:** categories and dishes with images, text search across name and description, category filters, price sorting and pagination. Unavailable dishes are hidden from the public site.
-- **Cart and checkout:** a session-backed cart that updates quantities, removes items and ignores unavailable dishes. Checkout requires login and stores the order and its items in a single database transaction, with price snapshots.
-- **Reservations:** booking form with validation for opening hours, a two-hour lead time and a 60-day booking window. Customers can review and cancel their own bookings.
-- **Contact:** contact form that stores messages for staff, with an admin view to mark them as read.
-- **Staff dashboard:** revenue, order count and average ticket, orders by status, top dishes and today's reservations. Access requires the `orders.view_order` permission.
-- **SEO basics:** `robots.txt` and a sitemap covering public pages and available dishes.
-- **Admin:** list displays, filters, search, inline editing, custom actions and read-only snapshots where data must not change.
+## What it does
 
-## Tech stack
+**For customers**
 
-Python 3.12, Django 5.2, SQLite for development (any database supported by Django through `DATABASE_URL`), Pillow for image uploads, django-environ for configuration, Bootstrap 5 for the front end, and GitHub Actions for CI.
+- Browse the menu, search dishes by name or description, filter by category, sort by price and paginate the results.
+- Add dishes to a cart, change quantities, remove items and place a pickup order. Checkout asks for a login.
+- See past orders with their items and the price paid at the time.
+- Book a table between 9:00 AM and 10:00 PM, at least two hours in advance and up to 60 days ahead. Logged-in users can see and cancel their own bookings.
+- Register, log in, edit the profile and reset a forgotten password by email.
+- Send a message through the contact form.
 
-## Project structure
+**For staff**
 
-```
-my_site/        project settings, root URL configuration, WSGI/ASGI
-accounts/       custom user model, auth flows, profile
-menu/           categories, dishes, catalogue views, seed command
-reservations/   bookings, validation, customer list and cancel
-orders/         session cart, checkout, order history, staff dashboard
-restaurant/     home page, contact form, robots.txt, sitemap
-core/           shared helpers (form styling, unique slugs)
-templates/      base layout and reusable partials
-```
+- The admin panel covers categories, dishes, bookings, orders and contact messages. Lists have filters, search and inline editing.
+- Bulk actions: confirm reservations, mark orders as in preparation, mark messages as read.
+- A dashboard with revenue, average order value, best-selling dishes and today's reservations. It is only visible to users with the `orders.view_order` permission.
 
-## Setup
+**For search engines**
 
-```bash
+- `robots.txt` and `sitemap.xml` are generated automatically from the current menu.
+
+## Stack
+
+- Python 3.12, Django 5.2
+- SQLite by default, any database Django supports through `DATABASE_URL`
+- Pillow for dish images
+- django-environ for settings
+- Bootstrap 5 on the front end
+- GitHub Actions for CI
+
+## Running it locally
+
+You need Python 3.12 and Git.
+
+```powershell
+git clone https://github.com/<USERNAME>/<REPO>.git
+cd <REPO>
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-cp .env.example .env               # then adjust the values
+copy .env.example .env
+```
+
+On macOS or Linux, use `python3 -m venv .venv`, `source .venv/bin/activate` and `cp .env.example .env`.
+
+Open `.env` and set `DJANGO_SECRET_KEY` to a long random string. For local development `DJANGO_DEBUG=True` is enough.
+
+Then prepare the database and start the server:
+
+```powershell
 python manage.py migrate
-python manage.py seed_menu         # optional demo menu
+python manage.py seed_menu
 python manage.py createsuperuser
 python manage.py runserver
 ```
 
-The site is available at http://127.0.0.1:8000/ and the admin at http://127.0.0.1:8000/admin/.
+- Site: http://127.0.0.1:8000/
+- Admin: http://127.0.0.1:8000/admin/
+
+`seed_menu` loads six categories and six sample dishes with images. It is safe to run more than once.
 
 ## Configuration
 
-| Variable | Purpose | Default |
+Settings are read from environment variables, or from a `.env` file in the project root.
+
+| Variable | Default | Notes |
 | --- | --- | --- |
-| `DJANGO_DEBUG` | Enables debug mode | `False` |
-| `DJANGO_SECRET_KEY` | Required when debug is off | development key when debug is on |
-| `DJANGO_ALLOWED_HOSTS` | Comma-separated host names | empty |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | Comma-separated origins for HTTPS deployments | empty |
-| `DJANGO_SECURE_SSL_REDIRECT` | Redirect HTTP to HTTPS | `False` |
-| `DATABASE_URL` | Database connection string | `sqlite:///db.sqlite3` |
-| `DJANGO_EMAIL_BACKEND` | Email backend for password reset | console backend |
-| `DJANGO_DEFAULT_FROM_EMAIL` | Sender address | `Sarab <noreply@sarab.local>` |
+| `DJANGO_DEBUG` | `False` | Set to `True` only on your own machine. |
+| `DJANGO_SECRET_KEY` | none | Required when debug is off. |
+| `DJANGO_ALLOWED_HOSTS` | empty | Comma-separated, for example `example.com,www.example.com`. |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | empty | Needed for HTTPS deployments, for example `https://example.com`. |
+| `DJANGO_SECURE_SSL_REDIRECT` | `False` | Redirects HTTP to HTTPS. |
+| `DATABASE_URL` | `sqlite:///db.sqlite3` | Any URL that django-environ understands. |
+| `DJANGO_EMAIL_BACKEND` | console | Use an SMTP backend in production. |
+| `DJANGO_DEFAULT_FROM_EMAIL` | `Sarab <noreply@sarab.local>` | Sender address for password reset emails. |
 
-When debug is off, session and CSRF cookies are marked secure.
+With debug off, session and CSRF cookies are sent only over HTTPS.
 
-## Staff access
-
-Create a group, grant it `orders.view_order` and the admin permissions it needs, then add staff users to it. Anyone with the permission sees the dashboard link in the navigation.
-
-## Tests and CI
+## Tests
 
 ```bash
 python manage.py test
 python manage.py makemigrations --check --dry-run
 ```
 
-The GitHub Actions workflow runs the system check, verifies that migrations match the models, and runs the test suite on every push and pull request.
+The first command runs the test suite for every app. The second confirms that the migration files match the models. CI runs both on every push and pull request, along with `manage.py check`.
 
-## Design decisions
+## Project layout
 
-- **Custom user model from the first migration.** Changing `AUTH_USER_MODEL` after the first migration is painful, so accounts were introduced before any other app depended on the user table.
-- **Settings from the environment.** Secrets, hosts and the database URL come from environment variables through django-environ. Production refuses to start without a secret key.
-- **Session cart instead of browser storage.** The server validates every dish and quantity, so prices and availability are never trusted from the client.
-- **Price snapshots on order items.** Each order item stores the unit price and name at purchase time, so later menu edits do not change past orders.
-- **Transactional checkout.** The order and its items are created inside `transaction.atomic`, so a failure leaves no partial order behind.
-- **Query optimisation.** Menu queries use `select_related` for categories, the order detail page uses `prefetch_related` for items, and the order list annotates item counts with `Sum`.
-- **Aggregations for reporting.** The dashboard uses `aggregate`, `values().annotate()` and `F` expressions. Cancelled orders are excluded in one place.
-- **Validation in the form layer.** Reservation rules live in `ReservationForm.clean`, so they are tested without the database and reused by any view that uses the form.
-- **Built-in functionality first.** Django's auth views, sitemaps, Sites framework and humanize filters cover these needs, so no extra packages were added for them.
+```
+my_site/        settings, root URLs, WSGI and ASGI entry points
+accounts/       custom user model, registration, login, profile, password reset
+menu/           categories, dishes, catalogue views, seed command
+reservations/   table bookings, validation, customer list and cancellation
+orders/         session cart, checkout, order history, staff dashboard
+restaurant/     home page, contact form, robots.txt, sitemap
+core/           small shared helpers (form styling, unique slugs)
+templates/      base layout and reusable partials
+```
 
-## Packages intentionally not used
+Each app has its own models, forms, views, URLs, admin configuration, templates and tests.
 
-- **Django REST framework:** the project has no API yet, so it was removed.
-- **django-filter and django-crispy-forms:** search and form rendering are small enough to handle with plain Django and a shared partial.
-- **django-taggit:** dish tags are not required for the current scope.
-- **CAPTCHA and Disqus:** they add third-party dependencies and external services without a clear need for a restaurant site at this stage.
-- **Debug Toolbar and django-extensions:** development tools that do not belong in the runtime requirements.
-- **django-robots:** `robots.txt` is a single view.
+## Design notes
 
-## Known limitations
+**Custom user model from the start.** The user model was introduced before any other app had a foreign key to it. Switching later is painful, so this was done first.
 
-- Payments are not implemented. Orders are placed for pickup and paid in person.
-- Opening hours for reservations are constants in `reservations/forms.py`.
-- There is no stock tracking.
-- Email is printed to the console unless an SMTP backend is configured.
+**Cart in the session, not in the browser.** The cart stores only dish IDs and quantities. Prices and availability are read from the database every time the cart is shown, so a customer cannot change a price from the browser.
+
+**Prices are copied into orders.** Each order item keeps its name and unit price at the moment of purchase. Changing a dish later does not change past orders. A test covers this.
+
+**Checkout is one transaction.** The order and its items are saved inside `transaction.atomic()`. If anything fails in the middle, no partial order is left behind.
+
+**Booking rules live in the form.** Opening hours, lead time and booking window are checked in `ReservationForm.clean()`, so they are tested without a view or a browser.
+
+**Queries are shaped on purpose.** Menu lists use `select_related` for categories. Order detail pages use `prefetch_related` for items. The order list annotates item counts with `Sum`. The dashboard uses `aggregate`, `values().annotate()` and `F` expressions.
+
+**Permissions are checked in views.** Customers see only their own orders and bookings, and the cancel action returns 404 for anyone else's booking. The dashboard requires a permission rather than a hard-coded staff check, so access can be granted to a group.
+
+**Migrations are in version control.** CI fails if a model changes without a matching migration.
+
+## Limitations
+
+- No online payment. Orders are for pickup and are paid in person.
+- No stock tracking. Every available dish can always be ordered.
+- Opening hours for bookings are constants in `reservations/forms.py`.
+- Emails are printed to the console unless an SMTP backend is configured.
+- Pickup time is not chosen by the customer. Staff handle it by phone or in person.
