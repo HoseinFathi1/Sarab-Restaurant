@@ -2,7 +2,7 @@
 
 A restaurant website built with Django 5.2. Customers can browse the menu, book a table, place pickup orders and manage their account. Staff get an admin panel and a small dashboard for daily numbers.
 
-[![CI](https://github.com/<USERNAME>/<REPO>/actions/workflows/ci.yml/badge.svg)](https://github.com/<USERNAME>/<REPO>/actions/workflows/ci.yml)
+[![CI](https://github.com/HoseinFathi1/Django/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/HoseinFathi1/Django/actions/workflows/ci.yml)
 
 ## What it does
 
