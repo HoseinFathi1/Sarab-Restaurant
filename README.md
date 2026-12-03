@@ -2,7 +2,7 @@
 
 A restaurant website built with Django 5.2. Customers can browse the menu, book a table, place pickup orders and manage their account. Staff get an admin panel and a small dashboard for daily numbers.
 
-[![CI](https://github.com/HoseinFathi1/Django/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HoseinFathi1/Django/actions/workflows/ci.yml)
+[![CI](https://github.com/HoseinFathi1/Sarab-Restaurant/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HoseinFathi1/Sarab-Restaurant/actions/workflows/ci.yml)
 
 ## What it does
 
@@ -39,7 +39,7 @@ A restaurant website built with Django 5.2. Customers can browse the menu, book 
 You need Python 3.12 and Git.
 
 ```powershell
-git clone https://github.com/<USERNAME>/<REPO>.git
+git clone https://github.com/HoseinFathi1/Sarab-Restaurant.git
 cd <REPO>
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
